@@ -6,6 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { site } from "../../data/site";
+import { trackBookingFormSubmit } from "../../lib/analytics";
 import { buildWhatsAppLink, callLink } from "../../lib/whatsapp";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
@@ -94,6 +95,7 @@ export function QuickEnquiry() {
 
   const onSubmit = (values: EnquiryValues) => {
     const message = `Hello Kishore Car Travels! I need a ${tripType} trip. Pickup: ${values.pickup}, Drop: ${values.drop || "—"}, Date: ${format(values.date, "EEE, d MMM yyyy")}, Time: ${values.time}, Vehicle: ${values.vehicle}, Name: ${values.name || "—"}, Phone: ${values.phone}.`;
+    trackBookingFormSubmit({ tripType, vehicle: values.vehicle });
     window.open(buildWhatsAppLink(message), "_blank", "noopener,noreferrer");
     toast.success("Opening WhatsApp…", {
       description: "Your trip details are filled in — just press send.",
